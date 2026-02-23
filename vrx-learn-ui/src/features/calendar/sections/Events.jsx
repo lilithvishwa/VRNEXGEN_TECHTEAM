@@ -3,9 +3,11 @@ import clsx from "clsx";
 
 
 export default function Events({ events = [] }) {
+        const safEvents = Array.isArray(events) ? events.slice(0, 3) : [];
+
     return (
         <div className="space-y-2 py-2 w-full">
-            {events.map(event => {
+            {safEvents?.map(event => {
                 const formattedDate = format(new Date(event.date), "d");
                 const formattedDay = format(new Date(event.date), "EEE")
 

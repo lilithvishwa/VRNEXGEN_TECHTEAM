@@ -18,18 +18,21 @@ export const ROLE_PERMISSION = {
         "UPDATE_ASSIGNMENTS",
         "UPDATE_QUIZ",
         "UPDATE_LABS",
+        "DOWNLOAD_COURSE"
     ],
 
     SUBADMIN: [
         "UPDATE_COURSE",
         "ASSIGN_TRAINER",
+        
     ],
 
     TRAINER: [
         "CREATE_MODULES",
         "UPDATE_MODULES",
         "DELETE_MODULES",
-        "GRADE_ASSIGNMENT"
+        "GRADE_ASSIGNMENT",
+        "DOWNLOAD_COURSE"
     ],
 
     TRAINEE: [

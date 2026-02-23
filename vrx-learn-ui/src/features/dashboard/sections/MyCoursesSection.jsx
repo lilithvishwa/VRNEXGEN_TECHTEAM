@@ -5,7 +5,8 @@ import useMyCourses from "@/features/courses/hooks/useMyCourses";
 export default function MyCoursesSection() {
 
     const { courses, loading } = useMyCourses();
-    const top3 = courses.slice(0, 3);
+    // const top3 = courses?.slice(0, 3);
+    const top3 = Array.isArray(courses) ? courses.slice(0, 3) : [];
     return (
         <section className="bg-surface p-4 flex-[0_0_40%] bg-card rounded-xl">
             <header className="flex justify-between mb-4">
@@ -14,7 +15,7 @@ export default function MyCoursesSection() {
             </header>
 
             <div className="grid grid-cols-3 gap-4">
-                {top3.map(course => (
+                {top3?.map(course => (
                     <CourseCard
                         key={course.id}
                         name={course.name}
